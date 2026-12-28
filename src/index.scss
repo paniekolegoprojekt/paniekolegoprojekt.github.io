@@ -24,13 +24,11 @@ a {
   }
 }
 
-/* Firefox */
 * {
   scrollbar-width: thin;
   scrollbar-color: #fafafa #000;
 }
 
-/* Chrome, Edge, Safari */
 ::-webkit-scrollbar {
   width: 2rem;
 }

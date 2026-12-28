@@ -35,21 +35,21 @@ export const Section = ({
       className="grid grid-cols-12 gap-4 xl:gap-16 h-fit my-8 xl:my-16 py-0 xl:py-16 pt-4"
       style={{ "--section-color": color } as React.CSSProperties}
     >
-      <div className="grid gap-4 h-fit col-span-12 xl:col-span-6">
+      <div className="grid gap-4 h-fit col-span-12 xl:col-span-6 bg-[--section-color] text-white p-6">
         <div className="flex items-center gap-4 xl:gap-0">
           <Text
             text={title}
             className="title-l xl:title-3xl uppercase leading-none xl:mb-4 mb-0 "
           />
         </div>
-        <span className="w-full bg-[--section-color] h-1" />
+        <span className="w-full bg-white h-1" />
 
         <Text
           text={parse(t(title))}
           className="paragraph-m xl:paragraph-l text-justify"
         />
         <div className="xl:hidden block">
-          <Accordion className="grid gap-2 xl:gap-4" type="multiple">
+          <Accordion className="grid gap-2 xl:gap-4" type="single" collapsible>
             {sectionProjects.map((project) => (
               <Project key={project.name} {...project} color={color} />
             ))}
@@ -62,7 +62,7 @@ export const Section = ({
           index % 2 == 1 && "order-first",
         )}
       >
-        <Accordion className="grid gap-2 xl:gap-4" type="multiple">
+        <Accordion className="grid gap-2 xl:gap-4" type="single" collapsible>
           {sectionProjects.map((project) => (
             <Project key={project.name} {...project} color={color} />
           ))}

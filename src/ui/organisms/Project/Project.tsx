@@ -26,6 +26,15 @@ export const Project = ({
   <AccordionItem key={name} className={className ?? ""} value={name}>
     <AccordionTrigger
       style={{ borderColor: color }}
+      onClick={(event) => {
+        const trigger = event.currentTarget;
+        setTimeout(() => {
+          trigger.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 310);
+      }}
       className="xl:hover:bg-[--section-color] xl:hover:text-white ease-in-out transition-all group flex p-3 xl:px-3 xl:py-4 rounded-md border-2 w-full justify-between data-[state=open]:bg-[--section-color] data-[state=open]:text-white data-[state=open]:rounded-b-none items-center"
     >
       <div className="flex gap-3 items-center">
@@ -73,8 +82,8 @@ export const Project = ({
           ))}
         </Carousel>
       </SuspenseLoader>
-      <div className="p-4 xl:p-6 grid xl:gap-4">
-        <div className="grid gap-4">
+      <div className="p-4 xl:p-8 pt-6 grid xl:gap-4">
+        <div className="grid gap-6">
           <div className="inline-flex gap-2">
             <Text text={`${name}`} className="title-m uppercase leading-none" />
             <Text
@@ -82,16 +91,13 @@ export const Project = ({
               className="title-m uppercase leading-none font-normal"
             />
           </div>
-          <div className="xl:paragraph-m paragraph-s text-ui-dark">
-            {parse(t(name))}
-          </div>
+          <div className="paragraph-l text-ui-dark">{parse(t(name))}</div>
           <div className="flex gap-2">
             {tags?.map((tag) => (
               <Text
                 key={tag}
-                className="uppercase opacity-50 paragraph-xs xl:paragraph-s"
-                style={{ color }}
-                text={`/ ${tag}`}
+                className="uppercase paragraph-s font-bold"
+                text={`${tag} `}
               />
             ))}
           </div>
